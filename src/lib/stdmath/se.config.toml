@@ -1,0 +1,5 @@
+[init]
+name = "stdmath"
+version = "0.1.0"
+header = "stdmath.se"
+sources = ["stdmath.src.spp"]

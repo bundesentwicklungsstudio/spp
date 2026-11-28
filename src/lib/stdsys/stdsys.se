@@ -1,0 +1,11 @@
+export function getEnv(str name) -> str;
+export function setEnv(str name, str val) -> bool;
+export function rmEnv(str name) -> bool;
+export function listEnv();
+export function getPlatform() -> str;
+export function getArch() -> str;
+export function cpuCount() -> int;
+export function getHomeDir() -> str;
+export function getTempDir() -> str;
+export function getArgs() -> array;
+export function exit(int code);

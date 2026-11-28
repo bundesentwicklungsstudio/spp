@@ -1,0 +1,10 @@
+export function seed(int val);
+export function seedAuto();
+export function randInt(int min, int max) -> int;
+export function randFloat() -> float;
+export function randFloatRange(float min, float max) -> float;
+export function randBool() -> bool;
+export function chance(float prob) -> bool;
+export function shuffle(array arr) -> array;
+export function choice(array arr);
+export function randBytes(int count) -> array;

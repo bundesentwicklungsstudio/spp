@@ -1,0 +1,12 @@
+export int SIGTERM;
+export int SIGKILL;
+export int SIGINT;
+
+export function exec(str cmd) -> int;
+export function execCapture(str cmd) -> str;
+export function spawn(str bin, array args) -> int;
+export function wait(int pid) -> int;
+export function isAlive(int pid) -> bool;
+export function kill(int pid, int signal) -> bool;
+export function pid() -> int;
+export function execWithEnv(str cmd, var envMap) -> int;

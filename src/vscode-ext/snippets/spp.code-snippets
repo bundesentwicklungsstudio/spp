@@ -1,0 +1,59 @@
+{
+  "Main Entry Point": {
+    "prefix": "main",
+    "body": [
+      "declare function Main() {",
+      "    $0",
+      "    exit 0;",
+      "}"
+    ],
+    "description": "Create S++ Main entry function"
+  },
+  "Function Declaration": {
+    "prefix": "fn",
+    "body": [
+      "declare function ${1:name}(${2:int arg}) -> ${3:int} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Declare a typed function"
+  },
+  "Struct Declaration": {
+    "prefix": "struct",
+    "body": [
+      "declare struct ${1:Name} {",
+      "    ${2:str field};",
+      "};"
+    ],
+    "description": "Declare a struct"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for (declare int ${1:i} = 0, ${1:i} < ${2:10}, ${1:i}++) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Comma-separated S++ for loop"
+  },
+  "Attempt Catch": {
+    "prefix": "attempt",
+    "body": [
+      "attempt {",
+      "    $1",
+      "} catch {",
+      "    $0",
+      "};"
+    ],
+    "description": "Attempt/catch exception block"
+  },
+  "Inline Foreign C": {
+    "prefix": "runc",
+    "body": [
+      "stdc:RunC({",
+      "    $0",
+      "});"
+    ],
+    "description": "Inline C block"
+  }
+}

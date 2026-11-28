@@ -1,0 +1,5 @@
+[init]
+name = "stdfs"
+version = "0.1.0"
+header = "stdfs.se"
+sources = ["stdfs.src.spp"]

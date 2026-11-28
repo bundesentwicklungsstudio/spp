@@ -1,0 +1,18 @@
+{
+  "iconDefinitions": {
+    "sppIcon": {
+      "iconPath": "./icons/SPP.png"
+    },
+    "sppConfigIcon": {
+      "iconPath": "./icons/SPP-gs.png"
+    }
+  },
+  "fileExtensions": {
+    "spp": "sppIcon",
+    "se": "sppConfigIcon"
+  },
+  "fileNames": {
+    "spm.config.toml": "sppConfigIcon",
+    "se.config.toml": "sppConfigIcon"
+  }
+}

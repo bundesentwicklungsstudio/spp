@@ -1,0 +1,109 @@
+{
+  "name": "spp-lang",
+  "displayName": "S++ Kit",
+  "description": "Language support, diagnostics, formatter, and SPM integration for S++",
+  "version": "1.0.0",
+  "publisher": "bundesentwicklungsstudio",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bundesentwicklungsstudio/sppc"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:spp",
+    "onLanguage:se"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "spp",
+        "aliases": ["S++", "spp"],
+        "extensions": [".spp", ".src.spp"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/SPP.png",
+          "dark": "./icons/SPP.png"
+        }
+      },
+      {
+        "id": "se",
+        "aliases": ["S++ Header", "se"],
+        "extensions": [".se"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/SPP-gs.png",
+          "dark": "./icons/SPP-gs.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "spp",
+        "scopeName": "source.spp",
+        "path": "./syntaxes/spp.tmLanguage.json"
+      },
+      {
+        "language": "se",
+        "scopeName": "source.se",
+        "path": "./syntaxes/se.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "spp",
+        "path": "./snippets/spp.code-snippets"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "spp-icons",
+        "label": "S++ File Icons",
+        "path": "./file-icon-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "sppc.runFile",
+        "title": "S++: Compile and Run Current File"
+      },
+      {
+        "command": "sppc.checkFile",
+        "title": "S++: Check Syntax & Semantics"
+      },
+      {
+        "command": "sppc.formatFile",
+        "title": "S++: Format Current File"
+      },
+      {
+        "command": "sppc.spmBuild",
+        "title": "SPM: Build Project"
+      },
+      {
+        "command": "sppc.spmRun",
+        "title": "SPM: Run Entry Script"
+      },
+      {
+        "command": "sppc.spmTest",
+        "title": "SPM: Run Project Tests"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == spp",
+          "command": "sppc.runFile",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}

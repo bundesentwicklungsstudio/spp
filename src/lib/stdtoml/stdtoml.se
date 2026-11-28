@@ -1,0 +1,11 @@
+export function parse(str src);
+export function parseFile(str path);
+export function stringify(var tbl) -> str;
+export function hasKey(var tbl, str key) -> bool;
+export function keys(var tbl) -> array;
+export function getStr(var tbl, str key) -> str;
+export function getInt(var tbl, str key) -> int;
+export function getFloat(var tbl, str key) -> float;
+export function getBool(var tbl, str key) -> bool;
+export function getTable(var tbl, str key);
+export function getArr(var tbl, str key) -> array;

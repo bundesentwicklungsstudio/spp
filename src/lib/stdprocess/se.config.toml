@@ -1,0 +1,5 @@
+[init]
+name = "stdprocess"
+version = "0.1.0"
+header = "stdprocess.se"
+sources = ["stdprocess.src.spp"]

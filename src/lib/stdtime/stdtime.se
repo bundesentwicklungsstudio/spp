@@ -1,0 +1,11 @@
+export function nowUnix() -> int;
+export function nowMilli() -> int;
+export function nowNano() -> int;
+export function monotonicNano() -> int;
+export function sleep(int ms);
+export function sleepMicro(int us);
+export function elapsed(int startMilli) -> int;
+export function elapsedNano(int startNano) -> int;
+export function formatUtc(int unixSec, str fmt) -> str;
+export function formatLocal(int unixSec, str fmt) -> str;
+export function parseIso(str isoStr) -> int;

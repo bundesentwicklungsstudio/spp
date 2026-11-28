@@ -1,0 +1,5 @@
+[init]
+name = "stdtoml"
+version = "0.1.0"
+header = "stdtoml.se"
+sources = ["stdtoml.src.spp"]

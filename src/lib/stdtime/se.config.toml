@@ -1,0 +1,5 @@
+[init]
+name = "stdtime"
+version = "0.1.0"
+header = "stdtime.se"
+sources = ["stdtime.src.spp"]

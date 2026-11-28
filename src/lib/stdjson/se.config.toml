@@ -1,0 +1,5 @@
+[init]
+name = "stdjson"
+version = "0.1.0"
+header = "stdjson.se"
+sources = ["stdjson.src.spp"]
