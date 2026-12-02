@@ -1,0 +1,302 @@
+import stdmath;
+import stdsys;
+import stdtime;
+import stdfs;
+import stdrandom;
+import stdprocess;
+import stdjson;
+import stdtoml;
+
+declare struct Vector2 {
+    int x,
+    int y
+}
+
+declare struct Point {
+    float px,
+    float py
+}
+
+declare global g_run_count;
+
+declare int g_state = 100;
+declare str g_tag = "test_suite";
+
+declare function assertCondition(bool cond, str message) {
+    if (not cond) {
+        printf("assertion failed: <message>");
+        exit 1;
+    }
+}
+
+declare function helperDefaultArgs(int a, int b = 5, int c = 10) -> int {
+    return a + b + c;
+}
+
+declare function helperNamed(int alpha, int beta) -> int {
+    return alpha * 10 + beta;
+}
+
+declare function testArithmeticAndBits() {
+    declare int a = 12;
+    declare int b = 5;
+
+    assertCondition(a + b == 17, "int add");
+    assertCondition(a - b == 7, "int sub");
+    assertCondition(a * b == 60, "int mul");
+    assertCondition(a % b == 2, "int mod");
+    assertCondition(a / 4 == 3.0, "int div float");
+
+    declare int bitVal = 6;
+    assertCondition((bitVal & 3) == 2, "bit and");
+    assertCondition((bitVal | 1) == 7, "bit or");
+    assertCondition((bitVal ^ 5) == 3, "bit xor");
+    assertCondition((bitVal << 1) == 12, "bit shl");
+    assertCondition((bitVal >> 1) == 3, "bit shr");
+    assertCondition(~0 == -1, "bit not");
+
+    declare int comp = 10;
+    comp += 5;
+    comp -= 3;
+    comp *= 2;
+    comp /= 4;
+    comp %= 5;
+    assertCondition(comp == 1, "compound assignment");
+
+    declare int incVal = 10;
+    incVal++;
+    assertCondition(incVal == 11, "postfix inc");
+    incVal--;
+    assertCondition(incVal == 10, "postfix dec");
+    ++incVal;
+    assertCondition(incVal == 11, "prefix inc");
+    --incVal;
+    assertCondition(incVal == 10, "prefix dec");
+
+    declare bool flag = true;
+    assertCondition(flag and not false, "logical and not");
+    assertCondition(false or flag, "logical or");
+}
+
+declare function testStringsAndArrays() {
+    declare str s1 = "hello ";
+    declare str s2 = "world";
+    declare str s3 = s1 + s2;
+    assertCondition(s3 == "hello world", "str concat");
+    assertCondition(s3:length() == 11, "str length");
+
+    declare str repeated = "ab" * 3;
+    assertCondition(repeated == "ababab", "str mul");
+
+    declare str slice = s3:getFromIndex(0:4);
+    assertCondition(slice == "hello", "str range slice");
+    assertCondition(s3:getIndexFromElement("world") == 6, "str find index");
+
+    declare array tokens = "alpha,beta,gamma":split(",");
+    assertCondition(tokens:length() == 3, "str split length");
+    assertCondition(tokens:getFromIndex(0) == "alpha", "str split elem 0");
+    assertCondition(tokens:getFromIndex(1) == "beta", "str split elem 1");
+
+    declare array nums = [10, 20, 30];
+    assertCondition(nums:length() == 3, "array literal length");
+    nums:amend(40);
+    assertCondition(nums:length() == 4, "array amend");
+    assertCondition(nums[3] == 40, "array index access");
+
+    nums:amendToIndex(15, 1);
+    assertCondition(nums[1] == 15, "array amendToIndex");
+
+    nums[1] = 25;
+    assertCondition(nums[1] == 25, "array set index");
+
+    nums:removeLast();
+    assertCondition(nums:length() == 4, "array removeLast");
+
+    nums:removeByIndex(0);
+    assertCondition(nums[0] == 25, "array removeByIndex");
+
+    declare array sub = nums:getFromIndex(0:1);
+    assertCondition(sub:length() == 2, "array range slice");
+
+    declare array merged = [1, 2]:merge([3, 4]);
+    assertCondition(merged:length() == 4, "array merge");
+
+    declare array common = [1, 2, 3]:intersect([2, 3, 4]);
+    assertCondition(common:length() == 2, "array intersect");
+
+    declare array copyArr = merged:clone();
+    assertCondition(copyArr:length() == 4, "array clone");
+
+    declare array purgeArr = [1, 2, 3, 4, 5];
+    purgeArr:purge(1:3);
+    assertCondition(purgeArr:length() == 2, "array purge");
+}
+
+declare function testControlFlow() {
+    declare int counter = 0;
+    while (counter < 5) {
+        counter++;
+        if (counter == 3) {
+            continue;
+        }
+    }
+    assertCondition(counter == 5, "while loop with continue");
+
+    declare int breakTest = 0;
+    while (true) {
+        breakTest++;
+        if (breakTest >= 3) {
+            break;
+        }
+    }
+    assertCondition(breakTest == 3, "while loop with break");
+
+    declare int forSum = 0;
+    for (declare int i = 0, i < 4, i++) {
+        forSum += i;
+    }
+    assertCondition(forSum == 6, "for loop sum");
+
+    declare int branchVal = 0;
+    declare int selector = 2;
+    if (selector == 1) {
+        branchVal = 10;
+    } elseif (selector == 2) {
+        branchVal = 20;
+    } else {
+        branchVal = 30;
+    }
+    assertCondition(branchVal == 20, "if elseif else");
+
+    declare bool caught = false;
+    attempt {
+        sabotage "forced failure";
+    } catch {
+        caught = true;
+    }
+    assertCondition(caught, "attempt catch sabotage");
+}
+
+declare function testStructsAndOverwrites() {
+    declare Vector2 v = Vector2();
+    sppStructSet(v, "x", 42);
+    sppStructSet(v, "y", 84);
+    assertCondition(sppStructGet(v, "x") == 42, "struct get x");
+    assertCondition(sppStructGet(v, "y") == 84, "struct get y");
+
+    declare Point pt = Point();
+    pt.px = 1.5;
+    pt.py = 3.5;
+    assertCondition(pt.px == 1.5, "member access set/get");
+
+    declare var dynamicVar : int = 10;
+    overwrite dynamicVar : "99" && type : str;
+    assertCondition(dynamicVar == "99", "overwrite with explicit type cast");
+}
+
+declare function testForeignBlocks() {
+    declare int cResult = runC({
+        sppInt(10 + 20);
+    });
+    assertCondition(cResult == 30, "inline runC execution");
+
+    declare int asmMarker = 0;
+    runAsm({
+        "nop"
+    });
+    asmMarker = 1;
+    assertCondition(asmMarker == 1, "inline runAsm execution");
+}
+
+declare function testStdlib() {
+    assertCondition(stdmath:abs(-5.5) == 5.5, "stdmath abs");
+    assertCondition(stdmath:min(3.0, 7.0) == 3.0, "stdmath min");
+    assertCondition(stdmath:max(3.0, 7.0) == 7.0, "stdmath max");
+    assertCondition(stdmath:floor(2.9) == 2.0, "stdmath floor");
+    assertCondition(stdmath:ceil(2.1) == 3.0, "stdmath ceil");
+    assertCondition(stdmath:round(2.6) == 3.0, "stdmath round");
+    assertCondition(stdmath:trunc(2.9) == 2.0, "stdmath trunc");
+    assertCondition(stdmath:sqrt(16.0) == 4.0, "stdmath sqrt");
+    assertCondition(stdmath:pow(2.0, 3.0) == 8.0, "stdmath pow");
+
+    assertCondition(stdtime:nowUnix() > 0, "stdtime nowUnix");
+    assertCondition(stdtime:nowMilli() > 0, "stdtime nowMilli");
+    assertCondition(stdtime:nowNano() > 0, "stdtime nowNano");
+    assertCondition(stdtime:monotonicNano() > 0, "stdtime monotonicNano");
+    stdtime:sleepMicro(100);
+
+    stdrandom:seed(123456789);
+    declare int rInt = stdrandom:randInt(5, 15);
+    assertCondition(rInt >= 5 and rInt <= 15, "stdrandom randInt");
+    declare float rFloat = stdrandom:randFloat();
+    assertCondition(rFloat >= 0.0 and rFloat <= 1.0, "stdrandom randFloat");
+    declare array rBytes = stdrandom:randBytes(4);
+    assertCondition(rBytes:length() == 4, "stdrandom randBytes");
+
+    assertCondition(stdsys:getPlatform() != "", "stdsys platform");
+    assertCondition(stdsys:getArch() != "", "stdsys arch");
+    assertCondition(stdsys:cpuCount() >= 1, "stdsys cpuCount");
+    assertCondition(stdsys:getHomeDir() != "", "stdsys homeDir");
+    assertCondition(stdsys:getTempDir() != "", "stdsys tempDir");
+    declare array args = stdsys:getArgs();
+    assertCondition(args:length() >= 1, "stdsys getArgs");
+
+    stdsys:setEnv("SPP_TEST_KEY", "SPP_TEST_VAL");
+    assertCondition(stdsys:getEnv("SPP_TEST_KEY") == "SPP_TEST_VAL", "stdsys env set/get");
+    stdsys:rmEnv("SPP_TEST_KEY");
+
+    declare str tmpFile = "tests/tmp_smoke_test.txt";
+    declare bool writeOk = writefs(tmpFile, "w", "line1\nline2");
+    assertCondition(writeOk, "writefs");
+    assertCondition(stdfs:exists(tmpFile), "stdfs exists");
+    assertCondition(stdfs:isFile(tmpFile), "stdfs isFile");
+    assertCondition(stdfs:fileSize(tmpFile) > 0, "stdfs fileSize");
+    declare str readContent = readfs(tmpFile);
+    assertCondition(readContent:length() > 0, "readfs");
+    stdfs:rmFile(tmpFile);
+    assertCondition(not stdfs:exists(tmpFile), "stdfs rmFile");
+
+    declare str jsonSrc = "{\"title\":\"spp\",\"count\":42,\"active\":true,\"items\":[1,2]}";
+    declare var jsonObj : undef = stdjson:parse(jsonSrc);
+    assertCondition(stdjson:typeOf(jsonObj) == "object", "stdjson typeOf object");
+    assertCondition(stdjson:hasKey(jsonObj, "title"), "stdjson hasKey");
+    assertCondition(stdjson:hasKey(jsonObj, "count"), "stdjson hasKey count");
+    declare str jsonOut = stdjson:stringify(jsonObj);
+    assertCondition(jsonOut:length() > 0, "stdjson stringify");
+
+    declare str tomlSrc = "[server]\nhost = \"127.0.0.1\"\nport = 8080\n";
+    declare var tomlObj : undef = stdtoml:parse(tomlSrc);
+    assertCondition(stdtoml:hasKey(tomlObj, "server"), "stdtoml hasKey");
+    declare str tomlOut = stdtoml:stringify(tomlObj);
+    assertCondition(tomlOut:length() > 0, "stdtoml stringify");
+
+    declare int procPid = stdprocess:pid();
+    assertCondition(procPid > 0, "stdprocess pid");
+    assertCondition(stdprocess:isAlive(procPid), "stdprocess isAlive");
+    declare int execCode = stdprocess:exec("true");
+    assertCondition(execCode == 0, "stdprocess exec");
+    declare str captured = stdprocess:execCapture("echo spp_ok");
+    assertCondition(captured:getIndexFromElement("spp_ok") >= 0, "stdprocess execCapture");
+
+    declare array echoArgs = ["spp_spawn_test"];
+    declare int spawnedPid = stdprocess:spawn("echo", echoArgs);
+    assertCondition(spawnedPid > 0, "stdprocess spawn");
+    declare int waitCode = stdprocess:wait(spawnedPid);
+    assertCondition(waitCode == 0, "stdprocess wait");
+}
+
+declare function Main() {
+    testArithmeticAndBits();
+    testStringsAndArrays();
+    testControlFlow();
+    testStructsAndOverwrites();
+    testForeignBlocks();
+
+    assertCondition(helperDefaultArgs(1) == 16, "default arguments");
+    assertCondition(helperNamed(beta = 3, alpha = 4) == 43, "named arguments");
+
+    testStdlib();
+
+    printf("all tests completed successfully");
+    exit 0;
+}

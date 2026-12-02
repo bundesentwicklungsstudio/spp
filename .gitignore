@@ -65,3 +65,6 @@ build/
 !test.spp
 todo.*
 SDK/
+!tests
+src/tests
+!tests/test.spp
